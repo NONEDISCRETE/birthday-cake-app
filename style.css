@@ -5,8 +5,8 @@
 }
 
 body {
-    font-family: 'Arial', sans-serif;
-    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+    font-family: 'Microsoft YaHei', Arial, sans-serif;
+    background: #ffe6e6;
     min-height: 100vh;
     overflow-x: hidden;
     position: relative;
@@ -24,7 +24,7 @@ body {
 /* 倒计时样式 */
 .countdown {
     margin: 30px 0;
-    color: #8b4513;
+    color: #2e7d32;
 }
 
 .countdown h2 {
@@ -52,88 +52,97 @@ body {
     display: block;
     font-size: 2.5rem;
     font-weight: bold;
-    color: #d2691e;
+    color: #4caf50;
 }
 
 .timer-item label {
     font-size: 0.9rem;
-    color: #8b4513;
+    color: #388e3c;
 }
 
 /* 蛋糕容器 */
 .cake-container {
-    margin: 50px 0;
+    margin: 50px 0 20px;
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 400px;
+    min-height: 500px;
+}
+
+/* 蛋糕祝福语 */
+.cake-message {
+    font-size: 1.8rem;
+    color: #333;
+    font-weight: bold;
+    margin: 20px 0;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
 }
 
 /* 蛋糕样式 */
 .cake {
     position: relative;
-    width: 200px;
-    height: 200px;
+    width: 280px;
+    height: 280px;
     animation: float 3s ease-in-out infinite;
 }
 
 .cake-base {
     position: absolute;
     bottom: 0;
-    left: 20px;
-    width: 160px;
-    height: 20px;
-    background: #deb887;
-    border-radius: 5px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    left: 30px;
+    width: 220px;
+    height: 25px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.3);
 }
 
 .cake-layer {
     position: absolute;
-    left: 10px;
-    width: 180px;
-    height: 60px;
-    background: linear-gradient(to right, #ff69b4, #ff1493);
-    border-radius: 10px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    left: 15px;
+    width: 250px;
+    height: 80px;
+    background: linear-gradient(to right, #28a745, #20c997);
+    border-radius: 12px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.2);
 }
 
 .cake-layer:nth-child(2) {
-    bottom: 20px;
+    bottom: 25px;
 }
 
 .cake-layer:nth-child(3) {
-    bottom: 80px;
-    width: 160px;
-    left: 20px;
+    bottom: 105px;
+    width: 220px;
+    left: 30px;
 }
 
 .cake-topping {
     position: absolute;
-    bottom: 140px;
-    left: 10px;
-    width: 180px;
-    height: 40px;
-    background: linear-gradient(to right, #ffffff, #f0f0f0);
-    border-radius: 20px 20px 10px 10px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    bottom: 185px;
+    left: 15px;
+    width: 250px;
+    height: 60px;
+    background: linear-gradient(to right, #ffffff, #e9ecef);
+    border-radius: 30px 30px 12px 12px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
 }
 
 /* 蜡烛样式 */
 .candles {
     position: absolute;
-    bottom: 160px;
+    bottom: 220px;
     left: 50%;
     transform: translateX(-50%);
     display: flex;
-    gap: 8px;
+    gap: 12px;
 }
 
 .candle {
-    width: 8px;
-    height: 30px;
-    background: linear-gradient(to bottom, #ffff00, #ffd700);
-    border-radius: 4px 4px 0 0;
+    width: 10px;
+    height: 40px;
+    background: #f00;
+    border-radius: 5px 5px 0 0;
     position: relative;
     animation: flicker 2s infinite;
 }
@@ -141,20 +150,20 @@ body {
 .candle::before {
     content: "";
     position: absolute;
-    top: -10px;
+    top: -20px;
     left: 50%;
     transform: translateX(-50%);
-    width: 4px;
-    height: 10px;
-    background: radial-gradient(circle, #ff9900, #ff6600);
+    width: 12px;
+    height: 20px;
+    background: #ffff00;
     border-radius: 50%;
-    box-shadow: 0 0 10px #ff9900;
+    box-shadow: 0 0 15px #ffff00;
     animation: flame 1s infinite alternate;
 }
 
 /* 许愿按钮 */
 .wish-button {
-    background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+    background: linear-gradient(45deg, #4caf50, #2e7d32);
     color: white;
     border: none;
     padding: 15px 30px;
@@ -185,7 +194,7 @@ body {
     max-width: 600px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.2);
     font-size: 1.5rem;
-    color: #8b4513;
+    color: #2e7d32;
     font-weight: bold;
     text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
 }
@@ -244,41 +253,42 @@ body {
     }
     
     .cake {
-        width: 150px;
-        height: 150px;
+        width: 220px;
+        height: 220px;
     }
     
     .cake-base {
-        width: 120px;
-        left: 15px;
+        width: 176px;
+        left: 22px;
+        height: 20px;
     }
     
     .cake-layer {
-        width: 135px;
-        height: 45px;
-        left: 7.5px;
+        width: 190px;
+        height: 65px;
+        left: 15px;
     }
     
     .cake-layer:nth-child(3) {
-        width: 120px;
-        left: 15px;
-        bottom: 60px;
+        width: 176px;
+        left: 22px;
+        bottom: 85px;
     }
     
     .cake-topping {
-        width: 135px;
-        height: 30px;
-        left: 7.5px;
-        bottom: 105px;
+        width: 190px;
+        height: 45px;
+        left: 15px;
+        bottom: 150px;
     }
     
     .candles {
-        bottom: 120px;
+        bottom: 180px;
     }
     
     .candle {
-        width: 6px;
-        height: 25px;
+        width: 8px;
+        height: 30px;
     }
     
     .wish-message {
@@ -299,6 +309,46 @@ body {
     
     .timer-item span {
         font-size: 1.5rem;
+    }
+    
+    .cake {
+        width: 180px;
+        height: 180px;
+    }
+    
+    .cake-base {
+        width: 144px;
+        left: 18px;
+        height: 18px;
+    }
+    
+    .cake-layer {
+        width: 160px;
+        height: 50px;
+        left: 10px;
+    }
+    
+    .cake-layer:nth-child(3) {
+        width: 144px;
+        left: 18px;
+        bottom: 68px;
+    }
+    
+    .cake-topping {
+        width: 160px;
+        height: 35px;
+        left: 10px;
+        bottom: 118px;
+    }
+    
+    .candles {
+        bottom: 140px;
+        gap: 8px;
+    }
+    
+    .candle {
+        width: 7px;
+        height: 25px;
     }
     
     .wish-button {

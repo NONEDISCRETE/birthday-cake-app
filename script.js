@@ -6,10 +6,11 @@ let canvas, ctx;
 let audioInitialized = false;
 
 // 生日日期设置（可修改）
-const BIRTHDAY_DATE = new Date('2024-12-31T00:00:00').getTime();
+const BIRTHDAY_DATE = new Date('2025-11-14T00:00:00').getTime();
 
 // 祝福语列表
 const WISHES = [
+     '外滩🐏！🎂',
     '愿你的每一天都充满阳光和快乐！🎂',
     '生日快乐！愿所有美好都围绕着你！🎉',
     '祝你生日快乐，永远年轻美丽！💖',
@@ -29,6 +30,9 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // 页面加载后延迟播放烟花
     setTimeout(launchFireworks, 1000);
+    
+    // 页面加载后自动显示生日祝福（3秒后）
+    setTimeout(showAutomaticWish, 3000);
 });
 
 // 初始化倒计时
@@ -203,29 +207,34 @@ function launchFireworks() {
     }
 }
 
+// 自动显示生日祝福
+function showAutomaticWish() {
+    const wishMessage = document.getElementById('wishMessage');
+    // 随机选择一条祝福语
+    const randomWish = WISHES[Math.floor(Math.random() * WISHES.length)];
+    
+    // 显示祝福语
+    wishMessage.textContent = randomWish;
+    wishMessage.classList.add('show');
+    
+    // 触发烟花效果
+    launchFireworks();
+    
+    // 播放音频
+    playAudio();
+    
+    // 3秒后隐藏祝福语
+    setTimeout(() => {
+        wishMessage.classList.remove('show');
+    }, 3000);
+}
+
 // 初始化许愿按钮
 function initializeWishButton() {
     const wishButton = document.getElementById('wishButton');
-    const wishMessage = document.getElementById('wishMessage');
     
     wishButton.addEventListener('click', function() {
-        // 随机选择一条祝福语
-        const randomWish = WISHES[Math.floor(Math.random() * WISHES.length)];
-        
-        // 显示祝福语
-        wishMessage.textContent = randomWish;
-        wishMessage.classList.add('show');
-        
-        // 触发烟花效果
-        launchFireworks();
-        
-        // 播放音频
-        playAudio();
-        
-        // 3秒后隐藏祝福语
-        setTimeout(() => {
-            wishMessage.classList.remove('show');
-        }, 3000);
+        showAutomaticWish();
     });
 }
 
@@ -233,9 +242,21 @@ function initializeWishButton() {
 function initializeAudio() {
     const audio = document.getElementById('backgroundMusic');
     
+    // 添加音频错误处理
+    audio.addEventListener('error', function(e) {
+        console.log('音频加载错误:', e);
+        console.log('错误代码:', audio.error.code);
+    });
+    
+    // 添加音频加载完成事件
+    audio.addEventListener('canplaythrough', function() {
+        console.log('音频加载完成，可以播放');
+    });
+    
     // 微信浏览器需要用户交互才能播放音频
     function handleUserInteraction() {
         if (!audioInitialized) {
+            console.log('用户首次交互，尝试播放音频');
             playAudio();
             audioInitialized = true;
             
@@ -248,14 +269,30 @@ function initializeAudio() {
     // 添加用户交互事件监听器
     document.addEventListener('click', handleUserInteraction);
     document.addEventListener('touchstart', handleUserInteraction);
+    // 添加键盘事件监听器（兼容更多交互方式）
+    document.addEventListener('keydown', handleUserInteraction);
 }
 
 // 播放音频
 function playAudio() {
     const audio = document.getElementById('backgroundMusic');
+    
+    // 检查音频是否已加载
+    if (audio.readyState === 0) {
+        console.log('音频尚未加载，等待加载完成后播放');
+        audio.addEventListener('canplaythrough', function playWhenReady() {
+            audio.play().catch(error => {
+                console.log('音频播放失败:', error);
+            });
+            audio.removeEventListener('canplaythrough', playWhenReady);
+        });
+        return;
+    }
+    
     audio.play().catch(error => {
         console.log('音频播放失败:', error);
-        // 尝试再次播放（针对某些浏览器的自动播放限制）
+        // 尝试设置音量后再次播放
+        audio.volume = 0.5;
         setTimeout(() => {
             audio.play().catch(err => {
                 console.log('再次尝试播放失败:', err);
