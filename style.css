@@ -1,0 +1,308 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+/* 倒计时样式 */
+.countdown {
+    margin: 30px 0;
+    color: #8b4513;
+}
+
+.countdown h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.countdown-timer {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.timer-item {
+    background: rgba(255,255,255,0.9);
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    min-width: 80px;
+}
+
+.timer-item span {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #d2691e;
+}
+
+.timer-item label {
+    font-size: 0.9rem;
+    color: #8b4513;
+}
+
+/* 蛋糕容器 */
+.cake-container {
+    margin: 50px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 400px;
+}
+
+/* 蛋糕样式 */
+.cake {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    animation: float 3s ease-in-out infinite;
+}
+
+.cake-base {
+    position: absolute;
+    bottom: 0;
+    left: 20px;
+    width: 160px;
+    height: 20px;
+    background: #deb887;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.cake-layer {
+    position: absolute;
+    left: 10px;
+    width: 180px;
+    height: 60px;
+    background: linear-gradient(to right, #ff69b4, #ff1493);
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.cake-layer:nth-child(2) {
+    bottom: 20px;
+}
+
+.cake-layer:nth-child(3) {
+    bottom: 80px;
+    width: 160px;
+    left: 20px;
+}
+
+.cake-topping {
+    position: absolute;
+    bottom: 140px;
+    left: 10px;
+    width: 180px;
+    height: 40px;
+    background: linear-gradient(to right, #ffffff, #f0f0f0);
+    border-radius: 20px 20px 10px 10px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* 蜡烛样式 */
+.candles {
+    position: absolute;
+    bottom: 160px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+}
+
+.candle {
+    width: 8px;
+    height: 30px;
+    background: linear-gradient(to bottom, #ffff00, #ffd700);
+    border-radius: 4px 4px 0 0;
+    position: relative;
+    animation: flicker 2s infinite;
+}
+
+.candle::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 10px;
+    background: radial-gradient(circle, #ff9900, #ff6600);
+    border-radius: 50%;
+    box-shadow: 0 0 10px #ff9900;
+    animation: flame 1s infinite alternate;
+}
+
+/* 许愿按钮 */
+.wish-button {
+    background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+    margin: 30px 0;
+}
+
+.wish-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+.wish-button:active {
+    transform: translateY(0);
+}
+
+/* 祝福语显示区域 */
+.wish-message {
+    display: none;
+    background: rgba(255,255,255,0.95);
+    padding: 30px;
+    margin: 20px auto;
+    border-radius: 20px;
+    max-width: 600px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    font-size: 1.5rem;
+    color: #8b4513;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.wish-message.show {
+    display: block;
+    animation: slideIn 0.5s ease-out;
+}
+
+/* 烟花画布 */
+#fireworksCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* 动画效果 */
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+@keyframes flicker {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.8; }
+}
+
+@keyframes flame {
+    0% { transform: translateX(-50%) scale(1); opacity: 0.8; }
+    100% { transform: translateX(-50%) scale(1.2); opacity: 1; }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .countdown h2 {
+        font-size: 1.5rem;
+    }
+    
+    .timer-item span {
+        font-size: 2rem;
+    }
+    
+    .cake {
+        width: 150px;
+        height: 150px;
+    }
+    
+    .cake-base {
+        width: 120px;
+        left: 15px;
+    }
+    
+    .cake-layer {
+        width: 135px;
+        height: 45px;
+        left: 7.5px;
+    }
+    
+    .cake-layer:nth-child(3) {
+        width: 120px;
+        left: 15px;
+        bottom: 60px;
+    }
+    
+    .cake-topping {
+        width: 135px;
+        height: 30px;
+        left: 7.5px;
+        bottom: 105px;
+    }
+    
+    .candles {
+        bottom: 120px;
+    }
+    
+    .candle {
+        width: 6px;
+        height: 25px;
+    }
+    
+    .wish-message {
+        font-size: 1.2rem;
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .countdown-timer {
+        gap: 10px;
+    }
+    
+    .timer-item {
+        min-width: 60px;
+        padding: 10px;
+    }
+    
+    .timer-item span {
+        font-size: 1.5rem;
+    }
+    
+    .wish-button {
+        padding: 12px 24px;
+        font-size: 1rem;
+    }
+}

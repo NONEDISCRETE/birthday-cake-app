@@ -1,0 +1,26 @@
+# Java项目文件
+.classpath
+.project
+.settings/
+.idea/
+*.iml
+
+# 编译输出
+target/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# IDE配置
+.idea/
+.vscode/
+
+# 日志文件
+logs/
+*.log
+
+# 环境变量文件
+.env
+.env.local
+.env.production

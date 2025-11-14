@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生日蛋糕祝福</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 倒计时区域 -->
+        <div class="countdown" id="countdown">
+            <h2>距离生日还有</h2>
+            <div class="countdown-timer">
+                <div class="timer-item">
+                    <span id="days">00</span>
+                    <label>天</label>
+                </div>
+                <div class="timer-item">
+                    <span id="hours">00</span>
+                    <label>时</label>
+                </div>
+                <div class="timer-item">
+                    <span id="minutes">00</span>
+                    <label>分</label>
+                </div>
+                <div class="timer-item">
+                    <span id="seconds">00</span>
+                    <label>秒</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- 蛋糕区域 -->
+        <div class="cake-container">
+            <div class="cake" id="cake">
+                <div class="cake-base"></div>
+                <div class="cake-layer"></div>
+                <div class="cake-layer"></div>
+                <div class="cake-topping"></div>
+                <div class="candles">
+                    <div class="candle"></div>
+                    <div class="candle"></div>
+                    <div class="candle"></div>
+                    <div class="candle"></div>
+                    <div class="candle"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 许愿按钮 -->
+        <button class="wish-button" id="wishButton">许个愿望吧 🎂</button>
+
+        <!-- 祝福语显示区域 -->
+        <div class="wish-message" id="wishMessage"></div>
+
+        <!-- 画布用于烟花效果 -->
+        <canvas id="fireworksCanvas"></canvas>
+    </div>
+
+    <!-- 音频元素 -->
+    <audio id="backgroundMusic" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-birthday-song-1012.mp3" type="audio/mpeg">
+        您的浏览器不支持音频播放
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
